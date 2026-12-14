@@ -254,8 +254,17 @@ function mark(){all('#dots i').forEach(function(d,i){d.className=i===cur?'on':''
 function enter(n){
   if(n===3){burst();setTimeout(burst,700);hearts=setInterval(function(){var h=document.createElement('div');h.className='heart';h.textContent=['💜','💗','✦','💖'][Math.random()*4|0];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(6+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(function(){h.remove()},11000)},reduce?99999:450)}
 }
+function stopVideoIn(scene){
+  var videos=scene.querySelectorAll('video');
+  for(var i=0;i<videos.length;i++){
+    var v=videos[i];
+    v.pause();
+    try{v.currentTime=0}catch(e){}
+  }
+}
 function go(n){
   if(busy||n===cur)return;busy=true;
+  stopVideoIn(sc_[cur]);
   sc_[cur].classList.remove('on');sc_[cur].classList.add('gone');
   var old=cur;cur=n;mark();
   setTimeout(function(){sc_[old].classList.remove('gone');sc_[n].classList.add('on');enter(n);setTimeout(function(){busy=false},1500)},700);
